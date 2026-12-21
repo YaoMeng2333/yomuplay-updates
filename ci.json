@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "channel": "ci",
+  "packageName": "app.yomu.yomuplay",
+  "versionCode": 296,
+  "versionName": "0.1.0",
+  "publishedAt": "2026-12-21T21:26:46Z",
+  "minSupportedVersionCode": 1,
+  "minSdk": 30,
+  "apkUrl": "https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci/yomuplay.apk",
+  "apkSizeBytes": 62798701,
+  "sha256": "df5e0a883315950c0599ab07e622e84e4fc48d0c9114a14e884f2765b50700ff",
+  "releaseNotes": "Automated experimental build from commit 9fa20ffa07ac5a29e20aee893939e9abe2ab69c7 (workflow run 296).",
+  "mandatory": false
+}
