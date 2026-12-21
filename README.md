@@ -1,25 +1,38 @@
 # YōmuPlay OTA Distribution
 
-This public repository distributes release APKs and update metadata only. The YōmuPlay application source code remains in its separate private repository.
+This public repository distributes signed Android APKs and update metadata only. The YōmuPlay application source code remains in its separate private repository.
 
-## Independent update channels
+## Update channels
 
-| Channel | Manifest | Purpose |
+| Channel | Manifest | Current status |
 | --- | --- | --- |
-| Stable | `stable.json` | Verified releases for everyday use |
-| Beta | `beta.json` | Pre-release builds with known issues and testing notes |
-| CI | `ci.json` | Latest successful automated build; experimental and potentially unstable |
+| Stable | `stable.json` | Reserved; automated publishing and approval gates are not complete |
+| Beta | `beta.json` | Reserved; automated publishing and approval gates are not complete |
+| Experimental CI | `ci.json` | Active experimental track; the previously verified release is a single-APK schema v1 publication |
 
-The app reads:
+The Flutter client reads:
 - https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/stable.json
 - https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/beta.json
 - https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci.json
 
-APKs will be stored under `stable/yomuplay.apk`, `beta/yomuplay.apk`, and `ci/yomuplay.apk`. A manifest is published only after the corresponding APK is built, signed, measured, and hashed.
+## APK layout
 
-## Security
+The planned five-asset layout for each published channel is:
+
+- `<channel>/yomuplay-android-arm64-v8a.apk`
+- `<channel>/yomuplay-android-armeabi-v7a.apk`
+- `<channel>/yomuplay-android-x86.apk`
+- `<channel>/yomuplay-android-x86_64.apk`
+- `<channel>/yomuplay-android-universal.apk`
+
+A schema v2 manifest may be published only after all five APKs have been built, signed, independently validated, uploaded, and hashed. Until the new workflow has passed CI and the assets have been inspected in a real Release, do not treat the five-APK pipeline as operational.
+
+## Security and release invariants
 
 - Never commit source code, keystores, signing passwords, or access tokens here.
-- All channels must use the same long-lived Android signing certificate.
+- All installable channels must use the same application ID and long-lived Android signing certificate.
 - The app validates package name, version, signing certificate, APK size, and SHA-256 before installation.
+- Schema v2 requires exactly five unique ABI variants.
+- Release notes must include Simplified Chinese and English sections.
+- A manifest is updated only after every referenced asset is uploaded and verified.
 - Android's system installation confirmation remains required.
