@@ -1,0 +1,201 @@
+name: Repair Historical Release Notes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historical-release-notes-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    name: Repair and verify historical CI release notes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install GitHub CLI
+        run: |
+          type gh >/dev/null
+
+      - name: Update the five verified historical releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+
+          repair_release() {
+            local tag="$1"
+            local file="$2"
+            local expected_commit="$3"
+
+            echo "::group::Repair $tag"
+            gh release view "$tag" --repo "$GH_REPO" >/dev/null
+            gh release edit "$tag" --repo "$GH_REPO" --notes-file "$file"
+
+            local actual
+            actual="$(gh release view "$tag" --repo "$GH_REPO" --json body --jq '.body')"
+            grep -Fq '## 简体中文' <<<"$actual"
+            grep -Fq '## English' <<<"$actual"
+            grep -Fq "$expected_commit" <<<"$actual"
+            echo "Verified bilingual notes and commit identity for $tag"
+            echo "::endgroup::"
+          }
+
+          cat > "$tmp/298.md" <<'NOTES'
+          # YōmuPlay 0.1.0
+
+          ## 简体中文
+
+          **Experimental CI · 发布认证修复**
+
+          ### 本次更新
+          - 为签名 APK 与 OTA manifest 的 GitHub Release 发布步骤配置专用更新仓库令牌，修复 CI 发布时的 GitHub 身份认证问题。
+          - 本次变更针对自动化发布认证，不包含播放器功能或界面改动。
+
+          ## English
+
+          **Experimental CI · Release Authentication Fix**
+
+          ### What's Changed
+          - Configured the dedicated updates-repository token for publishing signed APKs and the OTA manifest to GitHub Releases, fixing CI release authentication.
+          - This change is limited to automated publishing authentication; it does not introduce player features or UI changes.
+
+          ---
+          **Designed & Developed by 神楽坂妖夢**
+
+          **Build:** CI #298  
+          **Commit:** `51c3cf1fededade77e168aa18cc0d806a85f8a0c`  
+          **Channel:** Experimental CI (pre-release)
+
+          **OTA manifest:** https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci.json
+          NOTES
+
+          cat > "$tmp/302.md" <<'NOTES'
+          # YōmuPlay 0.1.0
+
+          ## 简体中文
+
+          **Experimental CI · 发布说明命令修复**
+
+          ### 本次更新
+          - 修正 CI 发布脚本中 jq 命令传递 `releaseNotes` 参数时的续行符，避免命令拼接错误。
+          - 本次变更修复发布流程中的更新日志参数处理，不涉及应用功能变化。
+
+          ## English
+
+          **Experimental CI · Release Notes Command Fix**
+
+          ### What's Changed
+          - Corrected the line continuation for the jq `releaseNotes` argument in the CI release script, preventing malformed command construction.
+          - This change fixes release-note argument handling in the publishing workflow and does not change app functionality.
+
+          ---
+          **Designed & Developed by 神楽坂妖夢**
+
+          **Build:** CI #302  
+          **Commit:** `e7ff754207c5d8801ed6e8a789a4a1ccacdd7bbb`  
+          **Channel:** Experimental CI (pre-release)
+
+          **OTA manifest:** https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci.json
+          NOTES
+
+          cat > "$tmp/322.md" <<'NOTES'
+          # YōmuPlay 0.1.1
+
+          ## 简体中文
+
+          **Experimental CI · OTA 架构清单测试加固**
+
+          ### 本次更新
+          - 新增 OTA manifest 测试，确保清单拒绝已废弃的 x86（32 位）ABI 变体。
+          - 明确区分受支持的 x86_64 与不再接受的旧版 x86 ABI，防止过时架构信息进入更新清单。
+
+          ## English
+
+          **Experimental CI · OTA ABI Manifest Test Hardening**
+
+          ### What's Changed
+          - Added OTA manifest tests to ensure obsolete 32-bit x86 ABI variants are rejected.
+          - Explicitly distinguishes supported x86_64 from the deprecated x86 ABI so stale architecture entries cannot be accepted into the update manifest.
+
+          ---
+          **Designed & Developed by 神楽坂妖夢**
+
+          **Build:** CI #322  
+          **Commit:** `12827bbd2842b607b0d8cf9a8f8c382c211d42dd`  
+          **Channel:** Experimental CI (pre-release)
+
+          **OTA manifest:** https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci.json
+          NOTES
+
+          cat > "$tmp/326.md" <<'NOTES'
+          # YōmuPlay 0.1.1
+
+          ## 简体中文
+
+          **Experimental CI · 安装按钮可访问性修复**
+
+          ### 本次更新
+          - 将安装按钮背景从低透明度叠色调整为完整主题色，提升按钮文字与背景之间的对比度。
+          - 改善安装操作入口的可读性与无障碍使用体验。
+
+          ## English
+
+          **Experimental CI · Install Button Accessibility Fix**
+
+          ### What's Changed
+          - Changed the install button background from a low-opacity tint to the full theme color, improving contrast between the button label and its background.
+          - Improved readability and accessibility of the install action.
+
+          ---
+          **Designed & Developed by 神楽坂妖夢**
+
+          **Build:** CI #326  
+          **Commit:** `5974d1ce42d7ba57f99c00ec9f17d246c2e60b80`  
+          **Channel:** Experimental CI (pre-release)
+
+          **OTA manifest:** https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci.json
+          NOTES
+
+          cat > "$tmp/327.md" <<'NOTES'
+          # YōmuPlay 0.1.1
+
+          ## 简体中文
+
+          **Experimental CI · Android CI 分支触发修复**
+
+          ### 本次更新
+          - 将 Flutter Android CI 的 push 触发分支规则补充为 `refactor/product-foundation`。
+          - 确保该重构分支上的后续提交能够触发 Android CI 检查，避免分支过滤规则遗漏当前开发线。
+
+          ## English
+
+          **Experimental CI · Android CI Branch Trigger Fix**
+
+          ### What's Changed
+          - Added `refactor/product-foundation` to the Flutter Android CI push-trigger branch configuration.
+          - Ensures subsequent commits on the refactor branch trigger Android CI checks instead of being skipped by branch filtering.
+
+          ---
+          **Designed & Developed by 神楽坂妖夢**
+
+          **Build:** CI #327  
+          **Commit:** `62409673bbe7132573ac2b9928f4fe3ccc2a300b`  
+          **Channel:** Experimental CI (pre-release)
+
+          **OTA manifest:** https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci.json
+          NOTES
+
+          repair_release "ci-v0.1.0-build298" "$tmp/298.md" "51c3cf1fededade77e168aa18cc0d806a85f8a0c"
+          repair_release "ci-v0.1.0-build302" "$tmp/302.md" "e7ff754207c5d8801ed6e8a789a4a1ccacdd7bbb"
+          repair_release "ci-v0.1.1-build322" "$tmp/322.md" "12827bbd2842b607b0d8cf9a8f8c382c211d42dd"
+          repair_release "ci-v0.1.1-build326" "$tmp/326.md" "5974d1ce42d7ba57f99c00ec9f17d246c2e60b80"
+          repair_release "ci-v0.1.1-build327" "$tmp/327.md" "62409673bbe7132573ac2b9928f4fe3ccc2a300b"
+
+          echo "All five historical release notes were updated and verified."
