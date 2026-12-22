@@ -2,38 +2,38 @@
   "schemaVersion": 2,
   "channel": "ci",
   "packageName": "app.yomu.yomuplay",
-  "versionCode": 326,
+  "versionCode": 327,
   "versionName": "0.1.1",
-  "publishedAt": "2026-12-22T01:17:47Z",
+  "publishedAt": "2026-12-22T02:07:28Z",
   "minSupportedVersionCode": 1,
   "minSdk": 30,
   "apkUrl": "https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci/yomuplay-android-universal.apk",
-  "apkSizeBytes": 62831469,
-  "sha256": "03930314a8329456baadbebde394ee1ab913b2f899e3c63f13403a7cbbcfa0ce",
+  "apkSizeBytes": 62831485,
+  "sha256": "8125d11aa6b31007c5e9487d4b60d3350caf18e6c78999c5269bc8fc4f77841b",
   "apkVariants": [
     {
       "abi": "armeabi-v7a",
       "apkUrl": "https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci/yomuplay-android-armeabi-v7a.apk",
-      "apkSizeBytes": 21351723,
-      "sha256": "c8de8532581b033ca365e187821d64f5f81e3118afb58ee4b4b11359b2ed4126"
+      "apkSizeBytes": 21351739,
+      "sha256": "fd0e9097103794f81dfede17c0d0f6de5c45647acbb914f929b5959eba8d69eb"
     },
     {
       "abi": "arm64-v8a",
       "apkUrl": "https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci/yomuplay-android-arm64-v8a.apk",
-      "apkSizeBytes": 23354851,
-      "sha256": "0d7785dd860cde260fa43b2aaf661642db075911a82a0f11422933804db9fa7a"
+      "apkSizeBytes": 23354867,
+      "sha256": "e97eefd77ebbc7d56e7dc5586f0b96328c1055e355a01db78d60418e7c01bf44"
     },
     {
       "abi": "x86_64",
       "apkUrl": "https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci/yomuplay-android-x86_64.apk",
-      "apkSizeBytes": 24721667,
-      "sha256": "649b6905485fbb814633673abbc71dc1c3d1bdc78393e61055bce20786b69cfe"
+      "apkSizeBytes": 24721683,
+      "sha256": "a86cedb10d9ebdfb37b0755c1ef8b3c5fe25afd408e3d597429a79e39c3b5bc3"
     },
     {
       "abi": "universal",
       "apkUrl": "https://raw.githubusercontent.com/YaoMeng2333/yomuplay-updates/main/ci/yomuplay-android-universal.apk",
-      "apkSizeBytes": 62831469,
-      "sha256": "03930314a8329456baadbebde394ee1ab913b2f899e3c63f13403a7cbbcfa0ce"
+      "apkSizeBytes": 62831485,
+      "sha256": "8125d11aa6b31007c5e9487d4b60d3350caf18e6c78999c5269bc8fc4f77841b"
     }
   ],
   "releaseNotes": "# YōmuPlay 0.1.1\n\n## 简体中文\n\n**Experimental CI · 自动化工程升级**\n\n### 本次更新\n\n- 将 OTA 更新清单扩展为 schema v2，支持 ARM64、ARM32、x86_64 与 Universal 四种 APK 资产。\n- 更新中心读取 Android 设备支持的 ABI，优先推荐匹配的安装包，并保留手动选择其他架构的能力。\n- 下载流程按所选架构执行文件大小与 SHA-256 校验，下载文件按渠道、版本和 ABI 分别保存。\n- CI 流水线开始构建并独立检查四种签名 APK，校验包名、签名证书和 APK 内实际 ABI。\n- 发布门禁开始强制检查简体中文与英文更新日志章节。\n\n### 发布状态说明\n\n本版本是自动化体系的第一阶段，不代表 Stable、Beta、Experimental 三渠道已经全部完成自动发布治理。跨渠道发布审批、真机升级回归和完整失败恢复仍在后续实施。\n\n## English\n\n**Experimental CI · Automation Infrastructure Upgrade**\n\n### What's New\n\n- Extended the OTA manifest to schema v2 with four APK variants: ARM64, ARM32, x86_64, and Universal.\n- The update center reads Android-supported ABIs, recommends a matching package, and still allows manual selection.\n- Downloads are verified against the selected variant's declared size and SHA-256 digest, with files stored separately by channel, version, and ABI.\n- CI now builds and independently checks four signed APK variants, including package identity, signing certificate, and packaged native ABI contents.\n- The release gate now requires both Simplified Chinese and English release-note sections.\n\n### Release Status\n\nThis is the first phase of the automation infrastructure. It does not mean that automated publishing governance for Stable, Beta, and Experimental is complete. Cross-channel approvals, real-device upgrade regression, and full failure recovery remain future work.\n\n---\n\n**Designed & Developed by 神楽坂妖夢**",
