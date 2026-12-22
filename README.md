@@ -21,7 +21,7 @@ The planned four-asset layout uses a channel-specific directory. Supported relea
 
 - `<channel>/yomuplay-android-arm64-v8a.apk`
 - `<channel>/yomuplay-android-armeabi-v7a.apk`
-- - `<channel>/yomuplay-android-x86_64.apk`
+- `<channel>/yomuplay-android-x86_64.apk`
 - `<channel>/yomuplay-android-universal.apk`
 
 The existing `ci.json` is still the previously verified schema v1 single-APK manifest. A schema v2 manifest may be published only after all four APKs have been built, signed, independently validated, uploaded, and hashed. Until the new workflow has passed CI and the assets have been inspected in a real Release, do not treat the four-APK pipeline as operational.
