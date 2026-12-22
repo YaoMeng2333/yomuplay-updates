@@ -17,22 +17,21 @@ The Flutter client reads:
 
 ## APK layout
 
-The planned five-asset layout uses a channel-specific directory. The current Experimental CI path is `ci/`; Stable and Beta paths will be populated only after their release workflows are implemented.
+The planned four-asset layout uses a channel-specific directory. Supported release ABIs are `arm64-v8a`, `armeabi-v7a`, and `x86_64`; Universal includes all three. The current Experimental CI path is `ci/`; Stable and Beta paths will be populated only after their release workflows are implemented.
 
 - `<channel>/yomuplay-android-arm64-v8a.apk`
 - `<channel>/yomuplay-android-armeabi-v7a.apk`
-- `<channel>/yomuplay-android-x86.apk`
-- `<channel>/yomuplay-android-x86_64.apk`
+- - `<channel>/yomuplay-android-x86_64.apk`
 - `<channel>/yomuplay-android-universal.apk`
 
-The existing `ci.json` is still the previously verified schema v1 single-APK manifest. A schema v2 manifest may be published only after all five APKs have been built, signed, independently validated, uploaded, and hashed. Until the new workflow has passed CI and the assets have been inspected in a real Release, do not treat the five-APK pipeline as operational.
+The existing `ci.json` is still the previously verified schema v1 single-APK manifest. A schema v2 manifest may be published only after all four APKs have been built, signed, independently validated, uploaded, and hashed. Until the new workflow has passed CI and the assets have been inspected in a real Release, do not treat the four-APK pipeline as operational.
 
 ## Security and release invariants
 
 - Never commit source code, keystores, signing passwords, or access tokens here.
 - All installable channels must use the same application ID and long-lived Android signing certificate.
 - The app validates package name, version, signing certificate, APK size, and SHA-256 before installation.
-- Schema v2 requires exactly five unique ABI variants.
+- Schema v2 requires exactly four unique ABI variants.
 - Release notes must include Simplified Chinese and English sections.
 - A manifest is updated only after every referenced asset is uploaded and verified.
 - Android's system installation confirmation remains required.
