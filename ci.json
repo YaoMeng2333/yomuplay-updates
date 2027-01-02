@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "channel": "ci",
+  "packageName": "app.yomu.yomuplay",
+  "status": "paused",
+  "distributionPaused": true,
+  "versionCode": 953,
+  "versionName": "0.1.1",
+  "releaseNotes": "# ⚠ 警告 / WARNING\n\n**本软件严禁中国大陆用户使用！禁止通过任意手段将此软件传播至中国大陆的网络！由此造成的一切法律后果，均由使用者承担！本作者概不负责。**\n\n**This software is strictly prohibited for users in mainland China. Distributing this software into mainland China's networks by any means is strictly prohibited. Any and all legal consequences arising from such use or distribution shall be borne solely by the user. The author assumes no responsibility whatsoever.**\n\n---\n\n# 分发暂停 / Distribution Paused\n\n安装包已下架，OTA 更新暂停。加固完成后恢复分发。\n\nAPK downloads have been removed and OTA updates are paused. Distribution will resume after hardening is complete.\n"
+}
